@@ -161,9 +161,9 @@ function renderList(revealCurrent = false) {
       title.className = "problem-name";
       meta.className = "problem-meta";
       status.className = "problem-status";
-      mark.className = "problem-mark bookmark-icon";
+      mark.className = "problem-mark check-icon";
       mark.setAttribute("role", "img");
-      mark.setAttribute("aria-label", "しおりあり");
+      mark.setAttribute("aria-label", "チェック済み");
       title.textContent = problem.title;
       meta.append(status, mark);
       button.append(title, meta);
@@ -173,7 +173,7 @@ function renderList(revealCurrent = false) {
     if (!items.length) {
       const empty = document.createElement("li");
       empty.className = "problem-empty";
-      empty.textContent = "この種類にしおり付きの問題はありません。";
+      empty.textContent = "この種類にチェック済みの問題はありません。";
       items.push(empty);
     }
     list.replaceChildren(...items);
@@ -203,7 +203,7 @@ function renderList(revealCurrent = false) {
   ui.progress.textContent = `クリア ${available.filter(problem => solved.has(problem.id)).length} / ${available.length}`;
   const hasMark = marked.has(attempt.problem.id);
   ui["mark-problem"].setAttribute("aria-pressed", String(hasMark));
-  ui["mark-problem"].title = hasMark ? "しおりを外す（C）" : "しおりを付ける（C）";
+  ui["mark-problem"].title = hasMark ? "チェックを外す（C）" : "チェックする（C）";
 }
 
 function revealProblem(button) {
@@ -400,11 +400,13 @@ for (const button of [...moveButtons, ui["hold-button"]]) {
   button.addEventListener("lostpointercapture", stopRepeating);
 }
 document.addEventListener("keydown", event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
-  if (event.target.closest?.("select, input, textarea, [contenteditable]")) return;
-  if (event.code === "Space" && event.target.closest?.("button, summary")) return;
-  const action = actionForKey[event.code];
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const action = event.key?.toLowerCase() === "c" ? "mark" : actionForKey[event.code];
   if (!action) return;
+  const formControl = event.target.closest?.("select, input, textarea, [contenteditable]");
+  if (formControl && !(action === "mark" && formControl === ui["marked-only"])) return;
+  if (event.isComposing && action !== "mark") return;
+  if (event.code === "Space" && event.target.closest?.("button, summary")) return;
   event.preventDefault();
   if (!event.repeat || repeatable.has(action)) perform(action);
 });

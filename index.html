@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#141719">
   <meta name="description" content="同じ操作でTスピンダブルとパーフェクトクリアを練習できる問題集。">
   <title>TETRIS DRILL | テトリス練習問題</title>
-  <link rel="stylesheet" href="app/practice.css">
+  <link rel="stylesheet" href="app/practice.css?v=2">
   <script src="app/engine.js" defer></script>
   <script src="app/puzzles.js" defer></script>
-  <script src="app/practice.js" defer></script>
+  <script src="app/practice.js?v=2" defer></script>
 </head>
 <body>
   <div class="shell">
@@ -26,7 +26,7 @@
           <button type="button" data-filter="tsd" aria-pressed="false">TSD</button>
           <button type="button" data-filter="pc" aria-pressed="false">パフェ</button>
         </div>
-        <label class="review-filter"><input id="marked-only" type="checkbox"> しおり付きのみ</label>
+        <label class="review-filter"><input id="marked-only" type="checkbox"> チェックした問題だけ</label>
         <ul id="problem-list" class="problem-list" aria-label="問題一覧"></ul>
         <div class="navigation">
           <button id="previous" type="button">← 前の問題</button>
@@ -39,8 +39,8 @@
         <header class="problem-heading">
           <div class="problem-heading-top">
             <span id="goal" class="goal"></span>
-            <button id="mark-problem" type="button" aria-label="しおり" aria-pressed="false" aria-keyshortcuts="C" title="しおりを付ける（C）">
-              <span class="bookmark-icon" aria-hidden="true"></span>
+            <button id="mark-problem" type="button" aria-pressed="false" aria-keyshortcuts="C" title="チェックする（C）">
+              <span class="check-icon" aria-hidden="true"></span> チェック
             </button>
           </div>
           <h2 id="problem-title"></h2>
@@ -91,7 +91,7 @@
           <div><dt><kbd>R</kbd></dt><dd>やり直す</dd></div>
           <div><dt><kbd>B</kbd></dt><dd>前の問題へ戻る</dd></div>
           <div><dt><kbd>N</kbd></dt><dd>次の問題へ進む</dd></div>
-          <div><dt><kbd>C</kbd></dt><dd>しおりを付ける・外す</dd></div>
+          <div><dt><kbd>C</kbd></dt><dd>チェックする・外す</dd></div>
         </dl>
         <p>ミノは自動で落ちません。<kbd>↑</kbd>で落として確定します。</p>
       </aside>

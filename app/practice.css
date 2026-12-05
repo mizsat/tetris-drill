@@ -108,21 +108,29 @@ button:hover:not(:disabled), select:hover { border-color: var(--muted); }
 .problem-meta { display: flex; flex-wrap: wrap; gap: 2px 8px; }
 .problem-status { color: var(--muted); font-size: 11px; }
 .problem-list .solved .problem-status { color: var(--accent); }
-.bookmark-icon {
-  --bookmark-shape: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
-  position: relative;
-  display: block;
-  width: 13px;
-  height: 17px;
-  background: currentColor;
-  clip-path: var(--bookmark-shape);
+.check-icon {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+.check-icon::after {
+  content: "";
+  width: 4px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
 }
 .problem-mark {
   align-self: center;
-  width: 8px;
+  width: 11px;
   height: 11px;
   color: var(--o);
 }
+.problem-mark::after { width: 3px; height: 5px; }
 .problem-empty { padding: 8px; color: var(--muted); font-size: 13px; }
 
 .practice {
@@ -134,14 +142,8 @@ button:hover:not(:disabled), select:hover { border-color: var(--muted); }
 }
 .goal { color: var(--accent); font-weight: 700; font-size: 13px; }
 .problem-heading-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-#mark-problem { display: grid; place-items: center; min-width: 42px; padding: 0; }
-#mark-problem[aria-pressed="false"] .bookmark-icon::after {
-  content: "";
-  position: absolute;
-  inset: 1.5px 1.5px 2.5px;
-  background: var(--surface);
-  clip-path: var(--bookmark-shape);
-}
+#mark-problem { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; }
+#mark-problem[aria-pressed="false"] .check-icon::after { visibility: hidden; }
 #mark-problem[aria-pressed="true"] { border-color: var(--o); color: var(--o); }
 .problem-heading h2 { margin: 3px 0 5px; font-size: clamp(17px, 2.2vw, 25px); }
 .problem-heading p { margin: 0 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
