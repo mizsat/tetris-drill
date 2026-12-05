@@ -11,7 +11,7 @@ ui.board.replaceChildren(...cells);
 
 const actionForKey = {
   ArrowLeft: "L", ArrowRight: "R", ArrowDown: "D", ArrowUp: "U",
-  KeyZ: "Z", KeyX: "X", Space: "H", KeyR: "reset", KeyB: "previous", KeyN: "next"
+  KeyZ: "Z", KeyX: "X", Space: "H", KeyR: "reset", KeyB: "previous", KeyN: "next", KeyC: "mark"
 };
 const keyLabel = { L: "←", R: "→", D: "↓", U: "↑", Z: "Z", X: "X", H: "Space" };
 const repeatable = new Set(["L", "R", "D"]);
@@ -203,7 +203,7 @@ function renderList(revealCurrent = false) {
   ui.progress.textContent = `クリア ${available.filter(problem => solved.has(problem.id)).length} / ${available.length}`;
   const hasMark = marked.has(attempt.problem.id);
   ui["mark-problem"].setAttribute("aria-pressed", String(hasMark));
-  ui["mark-problem"].title = hasMark ? "しおりを外す" : "しおりを付ける";
+  ui["mark-problem"].title = hasMark ? "しおりを外す（C）" : "しおりを付ける（C）";
 }
 
 function revealProblem(button) {
@@ -279,7 +279,20 @@ function readAddress() {
   if (attempt?.problem !== problem) goTo(problem, false);
 }
 
+function toggleMark() {
+  const id = attempt.problem.id;
+  if (marked.has(id)) marked.delete(id);
+  else marked.add(id);
+  saveProblemIds(marksKey, marked);
+  if (onlyMarked) setFilter(filter);
+  renderList();
+}
+
 function perform(action) {
+  if (action === "mark") {
+    toggleMark();
+    return;
+  }
   if (action === "previous") {
     goToPreviousProblem();
     return;
@@ -316,14 +329,7 @@ ui["marked-only"].addEventListener("change", event => {
   setFilter(filter);
   renderList();
 });
-ui["mark-problem"].addEventListener("click", () => {
-  const id = attempt.problem.id;
-  if (marked.has(id)) marked.delete(id);
-  else marked.add(id);
-  saveProblemIds(marksKey, marked);
-  if (onlyMarked) setFilter(filter);
-  renderList();
-});
+ui["mark-problem"].addEventListener("click", toggleMark);
 ui["problem-list"].addEventListener("click", event => {
   const button = event.target.closest("[data-problem]");
   if (!button) return;
