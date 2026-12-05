@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141719">
+  <meta name="description" content="同じ操作でTスピンダブルとパーフェクトクリアを練習できる問題集。">
+  <title>TETRIS DRILL | テトリス練習問題</title>
+  <link rel="stylesheet" href="app/practice.css">
+  <script src="app/engine.js" defer></script>
+  <script src="app/puzzles.js" defer></script>
+  <script src="app/practice.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">▦</span> TETRIS DRILL</div>
+      <p id="progress" class="progress" aria-live="polite"></p>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="問題を選ぶ">
+        <h1>テトリス練習問題</h1>
+        <div class="filters" role="group" aria-label="問題の種類">
+          <button type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button type="button" data-filter="tsd" aria-pressed="false">TSD</button>
+          <button type="button" data-filter="pc" aria-pressed="false">パフェ</button>
+        </div>
+        <label class="review-filter"><input id="marked-only" type="checkbox"> しおり付きのみ</label>
+        <ul id="problem-list" class="problem-list" aria-label="問題一覧"></ul>
+        <div class="navigation">
+          <button id="previous" type="button">← 前の問題</button>
+          <button id="next" type="button">次の問題 →</button>
+        </div>
+        <button id="clear-history" class="clear-history" type="button" disabled>クリア履歴をリセット</button>
+      </aside>
+
+      <section class="practice" aria-labelledby="problem-title">
+        <header class="problem-heading">
+          <div class="problem-heading-top">
+            <span id="goal" class="goal"></span>
+            <button id="mark-problem" type="button" aria-label="しおり" aria-pressed="false" title="しおりを付ける">
+              <span class="bookmark-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <h2 id="problem-title"></h2>
+          <p id="instruction"></p>
+        </header>
+
+        <div class="play">
+          <button type="button" id="hold-button" data-action="H" class="hold">
+            <span>ホールド</span><span id="hold-piece"></span>
+          </button>
+          <div class="field-panel">
+            <div class="board" id="board" role="img" tabindex="0" aria-label="練習盤面"></div>
+            <div class="touch-controls" role="group" aria-label="ゲーム操作">
+              <button type="button" data-action="L" aria-label="左へ移動">←</button>
+              <button type="button" data-action="D" aria-label="1マス下げる">↓</button>
+              <button type="button" data-action="R" aria-label="右へ移動">→</button>
+              <button type="button" data-action="Z" aria-label="左回転">↶</button>
+              <button type="button" data-action="X" aria-label="右回転">↷</button>
+              <button type="button" data-action="U" class="primary" aria-label="ハードドロップ">↑</button>
+            </div>
+          </div>
+
+          <div class="piece-box">
+            <h3>ネクスト</h3>
+            <ol id="queue" aria-label="ネクストのミノ"></ol>
+          </div>
+        </div>
+
+        <div class="round-footer">
+          <p id="status" role="status" aria-live="polite"></p>
+          <button id="reset" type="button">やり直す</button>
+        </div>
+        <details class="solution" id="solution">
+          <summary>解答例を見る</summary>
+          <p>各ミノが出現した位置から、左から順に入力します。</p>
+          <ol id="solution-steps"></ol>
+        </details>
+      </section>
+
+      <aside class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">操作方法</h2>
+        <dl>
+          <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>左右に移動</dd></div>
+          <div><dt><kbd>↓</kbd></dt><dd>1マス下げる</dd></div>
+          <div><dt><kbd>Z</kbd> <kbd>X</kbd></dt><dd>左回転・右回転</dd></div>
+          <div><dt><kbd>↑</kbd></dt><dd>落として確定</dd></div>
+          <div><dt><kbd>Space</kbd></dt><dd>ホールド</dd></div>
+          <div><dt><kbd>R</kbd></dt><dd>やり直す</dd></div>
+          <div><dt><kbd>B</kbd></dt><dd>前の問題へ戻る</dd></div>
+          <div><dt><kbd>N</kbd></dt><dd>次の問題へ進む</dd></div>
+        </dl>
+        <p>ミノは自動で落ちません。<kbd>↑</kbd>で落として確定します。</p>
+      </aside>
+    </main>
+    <noscript>練習問題を遊ぶにはJavaScriptを有効にしてください。</noscript>
+  </div>
+</body>
+</html>
